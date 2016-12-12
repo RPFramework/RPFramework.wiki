@@ -1,3 +1,9 @@
+### General
+Modules are additional script packages that can depend on the core of RPFramework, but the core never depends on a module. Modules can overwrite settings, add functions, dialogs, sounds and much more. Modules can be distributed under different licenses than the core of RPFramework.
+The core is a bunch of basic functionality that creates a fairly limited game experience and loads in modules.
+
+RPFramework has some modules by default, that have been made solely for the purpose of showing module creators how their modules can change the framework. These default modules also make the mission somewhat playable.
+
 ### Creating a module
 Modules add features to RPFramework. If you are a scripter, you already know how to make modules because they are just bunch of functions, dialogs and sounds for the mission and server. They aren't anything special, but they just make things a bit more modular and easier for the user of the framework.
 
@@ -44,7 +50,7 @@ _menuItems = [
 		["Police DB", "[]call ClientModules_fnc_policeComputer"]
 	],
 	[
-		["cursorTarget isKindOf 'Man'", "!alive cursorTarget"],
+		["cursorObject isKindOf 'Man'", "!alive cursorObject"],
 		["Try to wake up the dead guy", "hint 'Good try, but you can not wake up the dead'"]
 	]
 ];
@@ -53,6 +59,42 @@ _menuItems = [
 }forEach _menuItems;
 ```
 Check the example module for an example!
+
+**Adding food and drink items:**
+
+You can add drinkables and edibles to RPFramework's "Use Item" system by adding them to the correct global arrays in the correct format.
+Example:
+```javascript
+_edible = [
+	["RPF_Items_Olives", 20],
+	[classname, amount_of_hunger_removed]
+];
+{
+	RPF_Edibles pushBack _x;
+}forEach _edible;
+_drinkable = [
+	["RPF_Items_Canteen", 90],
+	[classname, amount_of_thirst_removed]
+];
+{
+	RPF_Drinkables pushBack _x;
+}forEach _drinkable;
+```
+
+**Adding usable items:**
+
+Adding usable items happens by adding the item to RPF_Usables array just like you have done with the interaction actions, drinkables and edibles.
+Example:
+```javascript
+_usable = [
+	["RPF_Items_Olives", "['RPF_Items_Olives']call Client_fnc_eatItem"],
+	["RPF_Items_Canteen", "['RPF_Items_Canteen']call Client_fnc_drinkItem"],
+	[classname, action]
+];
+{
+	RPF_Edibles pushBack _x;
+}forEach _usable;
+```
 
 Now important step is making sure to include all your functions in the Functions.hpp which will end up in CfgFunctions.
 
@@ -82,13 +124,48 @@ class YourModule {
 
 You can add sounds, dialogs and titles in your Sounds.hpp, Dialogs.hpp and RscTitles.hpp. You can head over to BI wiki to find out more about how these configs work. Sounds and RscTitles will be included inside CfgSounds and RscTitles but Dialogs.hpp will be included straight in to description.ext so this allows you to define other things in to description.ext inside Dialogs.hpp.
 
-RPFramework uses ExtDB2 and its SQL_CUSTOM_V2 protocol to interact with a MySQL database. You can read about this extension and protocol over at https://github.com/Torndeco/extDB2 (Apparently the developer quit developing and took the documentation down..) and include the prepared statements that your module needs with your package.
-Here is an example of a prepared statement you could include with your module. You should use `[_query, _mode] call ExternalS_fnc_ExtDBasync;` for database calls, but RPFramework does indeed offer an alternative which does the same thing as ExternalS_fnc_ExtDBasync, it's called with `[_mode, _query] call ExternalS_fnc_ExtDBquery;`.
-```
-[gangInfo]
-SQL1_1 = SELECT id, owner, name, maxmembers, bank, members FROM gangs WHERE active='1' AND members LIKE ?;
-SQL1_INPUTS = 1
+**Database:**
 
-Number of Inputs = 1  
-OUTPUT = 1, 2-String, 3-String, 4, 5, 6
+RPFramework uses ExtDB3 and its SQL_CUSTOM protocol to interact with a MySQL database. You can read about this extension and protocol over at https://bitbucket.org/torndeco/extdb3/wiki/browse/ and include the prepared statements that your module needs with your package.
+Here is an example of a prepared statement you could include with your module. You should use `[_query, _mode] call ExternalS_fnc_ExtDBasync;` for database calls, but RPFramework does indeed offer an alternative which does the same thing as ExternalS_fnc_ExtDBasync, it's called with `[_mode, _query] call ExternalS_fnc_ExtDBquery;`.
+Source: https://bitbucket.org/torndeco/extdb3/wiki/extDB3%20-%20sql_custom.ini
 ```
+[getPlayerSave]
+;; Prepared Statement = true
+;;   If set to false, uses SQL instead of Prepared Statement
+;; Return InsertID = false
+
+;; Strip Chars = ""
+;; Strip Chars Mode = 0
+;;    Incase you want to override the Strip Chars from [Default]
+
+SQL1_1 = SELECT * FROM PlayerSave WHERE PlayerUID = ? AND MapID = ?;
+SQL1_INPUTS = 1,2
+```
+
+**RemoteExec**
+
+If your module is using remoteExec, remember to add the functions it needs to the RemoteFunctions.hpp located in every module's main folder.
+Example:
+```
+        /* Client functions */
+        Function(Client_fnc_loadInventory,CLIENT)
+        /* Server functions */
+        Function(Server_fnc_initStats,SERVER)
+```
+For more info: https://community.bistudio.com/wiki/CfgRemoteExec and https://community.bistudio.com/wiki/Arma_3_Remote_Execution
+
+**Money**
+
+Money is being handled completely by the server and when modified, it will be updated instantly to the database.
+
+To make everyone's life easier, there are helper functions for adding and removing money from player's bank and cash balance in `RPFramework\RPFramework.Altis\Functions\core\Money`
+
+These helper functions are:
+```
+	Client_fnc_addBank
+	Client_fnc_addCash
+	Client_fnc_removeBank
+	Client_fnc_removeCash
+```
+Each one of them only takes one argument and that is the amount of money being added or removed.
