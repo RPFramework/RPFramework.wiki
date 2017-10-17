@@ -1,18 +1,19 @@
 ## Installing RPFramework
-1. Download all the files from GitGub or a mirror if available
-2. Read documents called **LICENSE.txt** and **COPYING.txt**
+1. Download all the files from github or a mirror if available
+2. Read documents called **LICENSE.txt**, **extDB3-License.txt** and **extDB3-License-FLOSS-Exception.txt**
 3. Setting up the database
-	1. Navigate to folder **External Files**, take out **rpframework.sql** and import it into a MySQL database
-	2. Download ExtDB3 https://bitbucket.org/torndeco/extdb3/downloads and set it up on your server (Instructions here: https://bitbucket.org/torndeco/extdb3/wiki/Installation)
-	3. Replace **extdb-conf.ini** in **@ExtDB3** with the same file provided in folder **External Files** and find line **74** where you should change the MySQL details to correspond to your database's.
-	4. Drag and drop the **extDB** folder from **External Files** to **@ExtDB3** and choose to replace everything
-4. Setting up the mission and server files for RPFramework
-	1. Navigate to folder **bin** and move **@RPF_Server** and **@RPFramework** to your server's main Arma 3 Folder
-	2. Move **RPFramework.Altis** to your server's MPMissions folder
+	1. Navigate to folder **SQL**, take out **rpframework.sql** and import it into a MySQL database. You can use programs like MAMP to host a MySQL server.
+	2. Install Visual Studio C++ Redistributable 2015 32bit + 64bit version https://www.microsoft.com/en-us/download/details.aspx?id=48145 (Required for ExtDB3)
+    4. If you have problems with the database, try using the root user, but in the long run, it isn't the best idea ever.
+4. Setting up the mission and server files for RPFramework and ExtDB3
+	1. Drag and drop everything form the **bin** folder into your Arma 3 folder (Or the folder in which you have all your mods and the MPMissions folder)
+    2. The included ExtDB3 version will be outdated and you can get the most recent one from https://bitbucket.org/torndeco/extdb3/downloads/
 5. Distribute @RPFramework or the addons inside it to your players
-6. **ADDITIONAL INFO: Modifying RPFramework and porting it to another map:**
+6. Testing RPFramework
+    1. Enable @RPFramework, @RPF_Server and @ExtDB3 on your server. If you're using TADST, your parameters should look like this ` -port=2302 "-config=armaLocation\Arma 3\TADST\rpf\TADST_config.cfg" "-cfg=armaLocation\Arma 3\TADST\rpf\TADST_basic.cfg" "-profiles=armaLocation\Arma 3\TADST\rpf" -name=rpf -pid=pid.log -ranking=ranking.log "-mod=@extDB3;@RPF_Server;@RPFramework"`
+	2. You should use the arma3server_x64.exe to run the server
+    3. Enable @RPFramework in Arma 3 mods, start up the server and try joining it
+    4. If something is wrong, head over to our [discord server](https://discord.gg/JvRRuTm) and ask for support
+7. **ADDITIONAL INFO: Modifying RPFramework and porting it to another map:**
 	1. Change mission's map suffix to .yourMap
-	2. Navigate to **RPFramework.yourMap\Functions\core\Init** and open up **fn_miscVariables.sqf**. Here you can change item classes, usable items, vehicle classes and physical items that you can pick up.
-	3. Open up **RPFramework.yourMap\config.hpp** and **@RPF_Server\addons\rpf_server\config.cpp**. Here you can change some configuration options.
-	3. Glance through every module's **config.hpp** files in **RPF_Server\Functions\modules** and **RPFramework.yourMap\Functions\modules** and change everything that is needed such as positions.
-	4. Note for people using default modules **ShopSystem** & **Mining** & **Delivery**: Please edit positions to correspond to places on your new map in **RPF_Server\Functions\modules\ShopSystem\config.hpp** and **RPF_Server\Functions\modules\Mining\config.hpp** and **RPF_Server\Functions\modules\Delivery\config.hpp**!!
+	2. Go through RPF_Server/Functions/modules and look at each module's config file and change the locations of the markers and shops for example to match the new map. **If you're using ShopSystem/Mining/Delivery modules, remember to change the shop and marker locations in their config on the server side!** You can also do general configuration in RPFramework server & mission config files.
