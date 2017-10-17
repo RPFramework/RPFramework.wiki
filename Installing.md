@@ -12,6 +12,7 @@
 5. Distribute @RPFramework or the addons inside it to your players
 6. **ADDITIONAL INFO: Modifying RPFramework and porting it to another map:**
 	1. Change mission's map suffix to .yourMap
-	2. Navigate to **RPFramework.yourMap\Functions\core\Init** and open up **fn_miscVariables.sqf**. Here you can change item classes, usable items, vehicle classes, keybindings and physical items that you can pick up.
-	3. Glance through every module's init scripts in **RPF_Server\server\modules** and **RPFramework.yourMap\Functions\modules** and change everything that is needed.
-	4. Note for people using a default module called **ShopSystem**: Please edit shop positions to correspond to places on your new map in **RPF_Server\server\modules\fn_initShops.sqf**!!
+	2. Navigate to **RPFramework.yourMap\Functions\core\Init** and open up **fn_miscVariables.sqf**. Here you can change item classes, usable items, vehicle classes and physical items that you can pick up.
+	3. Open up **RPFramework.yourMap\config.hpp** and **@RPF_Server\addons\rpf_server\config.cpp**. Here you can change some configuration options.
+	3. Glance through every module's **config.hpp** files in **RPF_Server\Functions\modules** and **RPFramework.yourMap\Functions\modules** and change everything that is needed such as positions.
+	4. Note for people using default modules **ShopSystem** & **Mining** & **Delivery**: Please edit positions to correspond to places on your new map in **RPF_Server\Functions\modules\ShopSystem\config.hpp** and **RPF_Server\Functions\modules\Mining\config.hpp** and **RPF_Server\Functions\modules\Delivery\config.hpp**!!
