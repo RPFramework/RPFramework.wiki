@@ -2,6 +2,7 @@
 * [Installing RPFramework](https://github.com/RPFramework/RPFramework/wiki/Installing-RPFramework)
 
 * Core
+	* [Hotkeys](https://github.com/RPFramework/RPFramework/wiki/Hotkeys)
 	* [Trunk](https://github.com/RPFramework/RPFramework/wiki/Trunk)
 
 * Modules
