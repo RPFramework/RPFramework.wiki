@@ -1,4 +1,3 @@
-## Installing RPFramework
 1. Download all the files from github or a mirror if available
 2. Read documents called **LICENSE.txt**, **extDB3-License.txt** and **extDB3-License-FLOSS-Exception.txt**
 3. Setting up the database
