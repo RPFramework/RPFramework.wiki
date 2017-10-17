@@ -7,7 +7,6 @@ The hotkey core module allows mission makers to easily bind an execution of a st
 # Functions
 <br>
 
-***
 ### fn_addHotkey.sqf <br>
 #### Arguments:
   1 - [Direct Input Keyboard Code](https://community.bistudio.com/wiki/DIK_KeyCodes) `<Int>`<br>
