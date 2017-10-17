@@ -1,4 +1,3 @@
-## Installing Modules (General guidelines)
 * Visit our [website](https://rpframework.github.io/) to get more modules or submit your own!
 
 1. **These are general guidelines, you should read the readme provided by the module you are installing**
