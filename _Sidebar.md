@@ -1,4 +1,4 @@
-* [home](https://github.com/RPFramework/RPFramework/wiki/)
+* [Home](https://github.com/RPFramework/RPFramework/wiki/)
 * [Installing RPFramework](https://github.com/RPFramework/RPFramework/wiki/Installing-RPFramework)
 
 * Modules
