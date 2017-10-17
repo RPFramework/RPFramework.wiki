@@ -3,6 +3,7 @@ Welcome to the RPFramework Wiki. We try to keep this as up to date as possible b
 * [Installing RPFramework](https://github.com/RPFramework/RPFramework/wiki/Installing-RPFramework)
 
 * Core
+	* [Hotkeys](https://github.com/RPFramework/RPFramework/wiki/Hotkeys)
 	* [Trunk](https://github.com/RPFramework/RPFramework/wiki/Trunk)
 
 * Modules
