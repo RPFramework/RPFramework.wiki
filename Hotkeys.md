@@ -46,7 +46,7 @@ This file will be mainly used for default key bindings.
 <br>
 
 ***
-#### fn_removeHotkey.sqf
+### fn_removeHotkey.sqf
 
 #### Arguments:
   1 - Display Event Handler ID `<Int>`
