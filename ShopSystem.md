@@ -38,9 +38,9 @@ You can download [this custom composition](http://filecloud.io/anef8rh23) for a 
 * shopSystemShop --> [_shopName,_buyItems,_sellItems] <br>
   &nbsp;&nbsp;&nbsp;&nbsp; _shopName --> Shop's name `<String>` <br>
   &nbsp;&nbsp;&nbsp;&nbsp; _buyItems --> Buyable Items list `<Multi Dimensional Array>` <br>
-    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  &nbsp;&nbsp;&nbsp;&nbsp;     	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[["className", BUYprice], ["className1", BUYprice], ["className2", BUYprice]]  <br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  &nbsp;&nbsp;&nbsp;&nbsp;     	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `[["className", BUYprice], ["className1", BUYprice], ["className2", BUYprice]]`  <br>
      &nbsp;&nbsp;&nbsp;&nbsp; _sellItems --> Soldable Items list `<Multi Dimensional Array>` <br>
-    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  &nbsp;&nbsp;&nbsp;&nbsp;     	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[["className", sellPrice], ["className1", sellPrice], ["className2", sellPrice]]  <br> 
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  &nbsp;&nbsp;&nbsp;&nbsp;     	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`[["className", sellPrice], ["className1", sellPrice], ["className2", sellPrice]]`  <br> 
  
 * policeStation --> Is this shop a police station? `<Bool>`   
 * medicStation --> Is this shop only for medics?`<Bool>`
