@@ -8,4 +8,5 @@
 * Modules
 	* [Module Documentation](https://github.com/RPFramework/RPFramework/wiki/Module-Documentation)
 	* [Installing modules](https://github.com/RPFramework/RPFramework/wiki/Installing-modules)
+
         * [ShopSystem](https://github.com/RPFramework/RPFramework/wiki/ShopSystem)
