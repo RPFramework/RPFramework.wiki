@@ -9,4 +9,4 @@ Welcome to the RPFramework Wiki. We try to keep this as up to date as possible b
 * Modules
 	* [Module Documentation](https://github.com/RPFramework/RPFramework/wiki/Module-Documentation)
 	* [Installing modules](https://github.com/RPFramework/RPFramework/wiki/Installing-modules)
-        * [ShopSystem](https://github.com/RPFramework/RPFramework/wiki/ShopSystem)
+      * [ShopSystem](https://github.com/RPFramework/RPFramework/wiki/ShopSystem)
