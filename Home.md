@@ -7,6 +7,7 @@ Welcome to the RPFramework Wiki. We try to keep this as up to date as possible b
 	* [Trunk](https://github.com/RPFramework/RPFramework/wiki/Trunk)
 
 * Modules
-        * [ShopSystem](https://github.com/RPFramework/RPFramework/wiki/ShopSystem)
 	* [Module Documentation](https://github.com/RPFramework/RPFramework/wiki/Module-Documentation)
-	* [Installing modules](https://github.com/RPFramework/RPFramework/wiki/Installing-modules)
+	* [Installing modules](https://github.com/RPFramework/RPFramework/wiki/Installing-modules)<br>
+        * [ShopSystem](https://github.com/RPFramework/RPFramework/wiki/ShopSystem)
+
