@@ -34,8 +34,10 @@ You can download [this custom composition](http://filecloud.io/anef8rh23) for a 
   
 ### Virtual Shop 
 ##### Variables:
-! Make sure to set those variables with setVariable command `object setVariable ['shopSystemShop',[["MyClassName",20,1]],[["MyClassName",5,1]]]` !
-! Make sure to make those variables global !
+! Make sure to set those variables with setVariable command ! <br>
+`object setVariable ['shopSystemShop',[["MyClassName",20,1]],[["MyClassName",5,1]]]`<br>
+
+! Make sure to make those variables global !<br>
 * shopSystemShop --> [_shopName,_buyItems,_sellItems] <br>
   &nbsp;&nbsp;&nbsp;&nbsp; _shopName --> Shop's name `<String>` <br>
   &nbsp;&nbsp;&nbsp;&nbsp; _buyItems --> Buyable Items list `<Multi Dimensional Array>` <br>
