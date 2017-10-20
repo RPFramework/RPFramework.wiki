@@ -20,7 +20,7 @@ Let's see a bit the variables structure of a shop object:
 ##### Variables:
 
 ! Make sure to set those variables with setVariable command ! <br>
-`object setVariable ['shopSystemShop',[["MyClassName",20,1]],[["MyClassName",5,1]],true]`<br>
+`object setVariable ['shopSystemShop',["MyClassName",200,2],true]`<br>
 
 ! Make sure to make those variables global !
 * buyableThing --> [_className,_price,_type] <br>
@@ -39,7 +39,7 @@ You can download [this custom composition](http://filecloud.io/anef8rh23) for a 
 ### Virtual Shop 
 ##### Variables:
 ! Make sure to set those variables with setVariable command ! <br>
-`object setVariable ['shopSystemShop',[["MyClassName",20,1]],[["MyClassName",5,1]],true]`<br>
+`object setVariable ['shopSystemShop',[["MyClassName",20]],[["MyClassName",5]],true]`<br>
 
 ! Make sure to make those variables global !<br>
 * shopSystemShop --> [_shopName,_buyItems,_sellItems] <br>
