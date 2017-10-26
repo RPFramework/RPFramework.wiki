@@ -16,3 +16,4 @@
 7. **ADDITIONAL INFO: Modifying RPFramework and porting it to another map:**
 	1. Change mission's map suffix to .yourMap
 	2. Go through RPF_Server/Functions/modules and look at each module's config file and change the locations of the markers and shops for example to match the new map. **If you're using ShopSystem/Mining/Delivery modules, remember to change the shop and marker locations in their config on the server side!** You can also do general configuration in RPFramework server & mission config files.
+8. You can localize marker names etc. in @RPF_Server\addons\rpf_server\stringtable.xml
