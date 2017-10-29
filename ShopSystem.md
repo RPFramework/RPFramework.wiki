@@ -11,7 +11,7 @@ ShopSystem module is highly customizable and allows players to buy both physical
 Shops can be create both using configs (Which are well commented and easy to understand) and the Eden Editor.
 This means that you'll be able to extract premade compositions, or share yours, for easing the process of adding new shops to the map.
 
-Let's see a bit the variables structure of a shop object:
+Let's take a look to the variables structure of a shop object:
 
 
 
