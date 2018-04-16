@@ -147,12 +147,30 @@ _drinkable = [
 **Adding usable items:**
 
 Adding usable items happens by adding the item to RPF_Usables array just like you have done with the interaction actions, drinkables and edibles.
+
+Format is `["The item's classname", [params for the function ran due to consuming the item], "The function ran"]`
+See below for examples.
+
+Remember to add all functions that are going to be ran to your module's `usableWhitelist.hpp` in format:
+```javascript
+"Function name",
+```
+
+For example the Farming module's `usableWhitelist.hpp` looks like this:
+```javascript
+"ClientModules_fnc_plantPlantae",
+```
+
+This whitelisting makes sure that nobody can run any code or functions they wish. It is important to add a comma after each entry since these files are included in an array where they aren't the last elements.
+
+You can also add the whitelisted functions straight into the whitelist array in the mission config.
+
 Example:
 ```javascript
 _usable = [
-	["RPF_Items_Olives", "['RPF_Items_Olives']call Client_fnc_eatItem"],
-	["RPF_Items_Canteen", "['RPF_Items_Canteen']call Client_fnc_drinkItem"],
-	[classname, action]
+	["RPF_Items_Olives", ["RPF_Items_Olives"], "Client_fnc_eatItem"],
+	["RPF_Items_Canteen", ["RPF_Items_Canteen"], "Client_fnc_drinkItem"],
+	[classname, function params, function name]
 ];
 {
 	RPF_Edibles pushBack _x;
