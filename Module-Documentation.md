@@ -61,12 +61,11 @@ RPF_InteractionMenuItems pushBack [
 ];
 ```
 The category name can be localized or not. The format of this array is in short:
-
+```
 INDEX - DESCRIPTION - DATA TYPE
-
 0 - Category name - STRING
-
 1 - Action that gets called when user presses the category button, you should keep this as it is and just change the category name to be identical - STRING
+```
 
 Then you want to add the "sub-actions" into your category.
 
@@ -74,10 +73,12 @@ The first element of this array is your category name and should be identical to
 The second element is an array of interaction action arrays that get put into the interaction menu. This is where the magic happens - kind of.
 
 The format of these actions is as follows:
+```
 0 - Array of conditions that all need to be true for the action to show up - ARRAY
 1 - Array where
 	0 - Text on the action button - STRING
 	1 - Code that gets called when button is pressed - STRING
+```
 
 An example would be as follows:
 ```javascript
