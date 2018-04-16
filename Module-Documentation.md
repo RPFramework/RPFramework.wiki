@@ -54,10 +54,10 @@ Since the interaction menu uses categories for fitting more actions inside of it
 
 To make a new category and add a new interaction item there you can check the BasicMedical module for an example, since it adds the "Medical" category into the interaction system.
 Here's an example:
-```
+```javascript
 RPF_InteractionMenuItems pushBack [
-'Category name',
-"['Category name'] call Client_fnc_interactionSub"
+	'Category name',
+	"['Category name'] call Client_fnc_interactionSub"
 ];
 ```
 The category name can be localized or not. The format of this array is in short:
