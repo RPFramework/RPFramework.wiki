@@ -18,12 +18,18 @@ Module structure on mission's side
 |__ fn_initYourModule.sqf
 |__ fn_function1YourModule.sqf
 |__ fn_function2YourModule.sqf
+|__ config.hpp
 |__ Functions.hpp
 |__ Dialogs.hpp
-|__ RscDialogs.hpp
+|__ RemoteFunctions.hpp
+|__ RscTitles.hpp
 |__ Sounds.hpp
+|__ trunkWhitelist.hpp
+|__ usableWhitelist.hpp
 ```
 You should include all of these .hpp files in your module so that the user doesn't need to check if your module needs to be included into moduleSounds.hpp and so on.
+
+It does create a clutter of files for every module, but this allows for very easy adding of new modules.
 
 Module structure example on server's side
 ```
@@ -31,34 +37,87 @@ Module structure example on server's side
 |_ YourModule
 |__ fn_initYourModule.sqf
 |__ fn_serversideFunction1YourModule.sqf
+|__ config.hpp
 |__ Functions.hpp
 ```
 
 You can check out the example module or any other module included with RPFramework for more information on structuring
 
 You can also add actions to the interaction menu in any of your scripts, but it should be done in your init file or by calling another function initializing menu actions first in your init.
-Interaction menu used is RPFramework's internal interaction system. Adding interaction menu items happens by adding an array in correct format to the master array of RPFramework's interaction system called RPF_InteractionMenuItems. In this array format first array inside the array has conditions that all have to be true for the menu items to show up. Second array inside the array has the text of the menu button first and then the code action being run when you click the interaction button.
-Example of adding menu actions.
+
+**Interaction menu actions need to be added within 5 seconds of server initialization on the server side!**
+This is because after the 5 seconds, interaction items array gets compileFinaled and publicVariabled to all clients so that nobody can manipulate the interaction items and run their own code with it.
+
+Interaction menu used is RPFramework's internal interaction system. Adding interaction menu items happens by adding an array in correct format to the master array of RPFramework's interaction system.
+
+Since the interaction menu uses categories for fitting more actions inside of it, there is a special way to add actions to a category or making your own new category.
+
+To make a new category and add a new interaction item there you can check the BasicMedical module for an example, since it adds the "Medical" category into the interaction system.
+Here's an example:
+```
+RPF_InteractionMenuItems pushBack [
+'Category name',
+"['Category name'] call Client_fnc_interactionSub"
+];
+```
+The category name can be localized or not. The format of this array is in short:
+INDEX - DESCRIPTION - DATA TYPE
+0 - Category name - STRING
+1 - Action that gets called when user presses the category button, you should keep this as it is and just change the category name to be identical - STRING
+
+Then you want to add the "sub-actions" into your category.
+
+The first element of this array is your category name and should be identical to the previous ones.
+The second element is an array of interaction action arrays that get put into the interaction menu. This is where the magic happens - kind of.
+
+The format of these actions is as follows:
+0 - Array of conditions that all need to be true for the action to show up - ARRAY
+1 - Array where
+	0 - Text on the action button - STRING
+	1 - Code that gets called when button is pressed - STRING
+
+An example would be as follows:
+```javascript
+_menuItems = [
+	'Category name',
+	[
+		[
+			["condition1", "condition2"],
+			["Button text", "code action"]
+		],
+		[
+			[" vehicle player in RPF_PoliceVehicles ", "player getVariable 'cop' > 0"],
+			["Police DB", "[]call ClientModules_fnc_policeComputer"]
+		],
+		[
+			["cursorObject isKindOf 'Man'", "!alive cursorObject"],
+			["Try to wake up the dead guy", "hint 'Good try, but you can not wake up the dead'"]
+		]
+	]
+];
+
+RPF_InteractionSubItems pushBack _menuItems;
+```
+
+If you wish to use an existing category, the available ones are:
+* STR_RPF_CORE_INTERACTION_CAT_OTHER
+* STR_RPF_CORE_INTERACTION_CAT_PLAYER
+* STR_RPF_CORE_INTERACTION_CAT_VEHICLES
+* STR_RPF_CORE_INTERACTION_CAT_INTERACTION
+
+And there is a special function for adding actions into these categories.
+Here's an example:
 ```javascript
 _menuItems = [
 	[
-		["condition1", "condition2"],
-		["Button text", "code action"]
-	],
-	[
-		[" vehicle player in RPF_PoliceVehicles ", "player getVariable 'cop' > 0"],
-		["Police DB", "[]call ClientModules_fnc_policeComputer"]
-	],
-	[
-		["cursorObject isKindOf 'Man'", "!alive cursorObject"],
-		["Try to wake up the dead guy", "hint 'Good try, but you can not wake up the dead'"]
+		["alive player"],
+		["Show a hint", "hint 'hello'"]
 	]
 ];
-{
-	RPF_InteractionMenuItems pushBack _x;
-}forEach _menuItems;
+
+["STR_RPF_CORE_INTERACTION_CAT_OTHER", _menuItems]call Server_fnc_addSubInteractions;
 ```
-Check the example module for an example!
+
 
 **Adding food and drink items:**
 
