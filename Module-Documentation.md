@@ -61,8 +61,11 @@ RPF_InteractionMenuItems pushBack [
 ];
 ```
 The category name can be localized or not. The format of this array is in short:
+
 INDEX - DESCRIPTION - DATA TYPE
+
 0 - Category name - STRING
+
 1 - Action that gets called when user presses the category button, you should keep this as it is and just change the category name to be identical - STRING
 
 Then you want to add the "sub-actions" into your category.
