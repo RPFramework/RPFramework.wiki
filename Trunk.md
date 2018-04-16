@@ -42,3 +42,13 @@ The object itself is appended to the params of the function in both cases and so
 [theTrunkObject, your, params, here]
 ```
 ...So that the first element is the object itself.
+
+### trunkWhitelist.hpp
+Each module has a trunkWhitelist.hpp where you must include the function's name that you put into the action variable. This ensures that people can't bypass BattlEye, or overall, run any code they want.
+
+The syntax of this file is also specific since these function names are in an array and they are not the last elements of that array. Hence, you must add a comma at the end of each line (after each function name).
+
+Here are the contents of the Fishing module's trunkWhitelist.hpp
+```
+"ClientModules_fnc_manageFishingNet",
+```
