@@ -1,60 +1,31 @@
-Description
-===========
+Adding hotkeys happens by adding a display eventhandler.
 
-The hotkey core module allows mission makers to easily bind an execution of a statement to a specific key by using the correspondant [DIK Key](https://community.bistudio.com/wiki/DIK_KeyCodes).
+Hotkeys are currently located in the init.sqf file of RPFramework. You should add your hotkeys there, or your module could add them in its init function.
 
+Briefly, just add `case yourDIKcode: {};` into the `switch (_this select 1) do {}` statement.
 
-# Functions
-<br>
+You can find a list of DIK codes over [here](https://community.bistudio.com/wiki/DIK_KeyCodes).
 
-### fn_addHotkey.sqf <br>
-#### Arguments:
-  1 - [Direct Input Keyboard Code](https://community.bistudio.com/wiki/DIK_KeyCodes) `<Int>`<br>
-  2 - Statement to execute `<Code>`<br>
-<br>
-#### Return:<br>
-1 - ID of the event handler `<Int>`<br>
-<br>
-<br>
-
-#### Description:
-
-<br>
-The function allows to bind a code statement to a DIK Key, by formatting a statement, which will call the code specified in the arguments, and will add an exitWith condition that will be triggered if the key pressed by the user is not equal to the one specified in the first argument of this function.
-<br>
-<br>
-<br>
-<br>
-
-***
-### fn_initHotkeys.sqf
-
-#### Arguments:
-None
-<br>
-#### Return:
-None
-<br>
-<br>
-
-#### Description:
-<br>
-This file will be mainly used for default key bindings.
-<br>
-<br>
-<br>
-<br>
-
-***
-### fn_removeHotkey.sqf
-
-#### Arguments:
-  1 - Display Event Handler ID `<Int>`
-<br>
-
-#### Return:
-None
-<br>
-#### Description:
-<br>
-The function will just remove the Display Event Handler specified by the first parameter
+```
+(findDisplay 46) displayAddEventHandler ["KeyDown", {
+	switch (_this select 1) do {
+		case ((missionConfigFile >> "RPF_Config" >> "interactionKey") call BIS_fnc_getCfgData): {
+			[]call Client_fnc_openInteraction;
+			false;
+		};
+		//Holster/Unholster (default key H)
+		case ((missionConfigFile >> "RPF_Config" >> "holsterKey") call BIS_fnc_getCfgData): {
+			[]call Client_fnc_holster;
+			false;
+		};
+		//Holster/Unholster (default key H)
+		case ((missionConfigFile >> "RPF_Config" >> "unlockCarKey") call BIS_fnc_getCfgData): {
+			[cursorObject]call Client_fnc_useKey;
+			false;
+		};
+		default {
+			false;
+		};
+	};
+}];
+```
