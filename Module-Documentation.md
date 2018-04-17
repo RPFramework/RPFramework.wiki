@@ -146,7 +146,7 @@ _drinkable = [
 }forEach _drinkable;
 ```
 
-**Adding usable items:**
+#### Adding usable items:
 
 Adding usable items happens by adding the item to RPF_Usables array just like you have done with the interaction actions, drinkables and edibles.
 
