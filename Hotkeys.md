@@ -6,7 +6,7 @@ Briefly, just add `case yourDIKcode: {};` into the `switch (_this select 1) do {
 
 You can find a list of DIK codes over [here](https://community.bistudio.com/wiki/DIK_KeyCodes).
 
-```
+```javascript
 (findDisplay 46) displayAddEventHandler ["KeyDown", {
 	switch (_this select 1) do {
 		case ((missionConfigFile >> "RPF_Config" >> "interactionKey") call BIS_fnc_getCfgData): {
