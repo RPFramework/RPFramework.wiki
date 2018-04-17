@@ -45,6 +45,8 @@ You can check out the example module or any other module included with RPFramewo
 
 You can also add actions to the interaction menu in any of your scripts, but it should be done in your init file or by calling another function initializing menu actions first in your init.
 
+#### Interaction menu
+
 **Interaction menu actions need to be added within 5 seconds of server initialization on the server side!**
 This is because after the 5 seconds, interaction items array gets compileFinaled and publicVariabled to all clients so that nobody can manipulate the interaction items and run their own code with it.
 
