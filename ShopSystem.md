@@ -56,3 +56,20 @@ You can download [this custom composition](http://filecloud.io/2ow85zser) for a 
 
 
 ## Dynamic Prices : What can I do?
+Starting by taking a look at the server sided [config.hpp](https://github.com/RPFramework/RPFramework/blob/master/%40RPF_Server/addons/rpf_server/Functions/modules/ShopSystem/config.hpp), adding an item in the trackedItems section will make the price of the latter updatable , otherwise it will be treated as a normal item, and will be impossible to dynamically update its "properties".
+
+Let's suppose we're adding the following entry to the trackedItems class <br/>
+`    	class ItemMap {`<br/>
+				&nbsp;&nbsp;&nbsp;&nbsp; `buyPrice = 30;`<br/>
+				&nbsp;&nbsp;&nbsp;&nbsp; `sellPrice = 10;`<br/>
+			`};`<br/>
+In this way, at the beginning of the mission, the item 'itemMap' will cost 30 and will be sellable at 10.
+Now, let's suppose we want to change the buy price of the item 'itemMap' to 50, nothing easier: <br/>
+
+`1 - Item Classname <String>`<br/>
+`2 - New Price <Int>`<br/>
+`3 - Buy or Sell price? <Binary> <0 - Buy | 1 - Sell>`<br/>
+
+`["itemMap",50,0] call ServerModules_fnc_updateItemprice;`
+
+Our item will now cost 50, edits will be broadcasted to all players, so be careful while using this function.
