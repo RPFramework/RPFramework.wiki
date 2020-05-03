@@ -33,7 +33,7 @@ Let's take a look to the variables structure of a shop object:
   
 * MethLab  `<Bool>` `(object setVariable ['methLab',true,true])`
 
-You can download [this custom composition](http://filecloud.io/anef8rh23) for a few examples on how to setup properly a physical shop. (In this composition we do have a fishing nets sale)
+You can download [this custom composition](https://mega.nz/file/Yj4TiZqL#ASUBHGYGP4HnjNUu9ClekelGPcKVWJv6nmvHjTwo5zQ) for a few examples on how to setup properly a physical shop. (In this composition we do have a fishing nets sale)
 
   
 ### Virtual Shop 
@@ -52,7 +52,7 @@ You can download [this custom composition](http://filecloud.io/anef8rh23) for a 
 * policeStation --> Is this shop a police station? `<Bool>`   
 * medicStation --> Is this shop only for medics?`<Bool>`
 
-You can download [this custom composition](http://filecloud.io/2ow85zser) for a few examples on how to setup properly a virtual shop.
+You can download [this custom composition](https://mega.nz/file/F7hxHZDQ#hRHLxxEcL5pOQPhAAcg8xJDGF6RO83vIWZS3htGHAjU) for a few examples on how to setup properly a virtual shop.
 
 
 ## Dynamic Prices : What can I do?
